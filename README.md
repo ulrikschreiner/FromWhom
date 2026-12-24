@@ -38,4 +38,4 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Udgivelse
 
-Den første GitHub-version indeholder webfilerne fra FromWhom 0.4. Den offentlige app kører på ChatGPT Sites. Der er ingen automatisk synkronisering mellem de to. Opdatér begge steder ved en ny udgivelse og skift cacheversion i `sw.js`, når offlinefiler ændres.
+Version 0.5 fjerner registrering og visning af beløb, også fra CSV. Kontanter, MobilePay og gavekort kan fortsat registreres som typer uden beløb. Ældre sikkerhedskopier kan gendannes; tidligere beløbsfelter udelades fra nye gemninger og kopier. Den offentlige app kører på ChatGPT Sites. Der er ingen automatisk synkronisering mellem de to. Opdatér begge steder ved en ny udgivelse og skift cacheversion i `sw.js`, når offlinefiler ændres.
