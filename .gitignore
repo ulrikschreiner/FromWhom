@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
+FromWhom-*.json
+Gaveglaede-*.json
+feedback.json
+gaver.csv
+frist.ics
