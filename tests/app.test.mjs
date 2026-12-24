@@ -28,3 +28,15 @@ test('To ens gaver, én byttes og én beholdes', () => {
   assert.equal(vm.runInContext('status(gifts()[0])',ctx),'1 skal byttes')
   assert.equal(vm.runInContext('complete(0);status(gifts()[0])',ctx),'1 byttet · 1 beholdt')
 })
+test('Fanerne under Personer skifter mellem modtagere, givere og grupper', () => {
+  const ctx=vm.createContext({document:{getElementById(){},createElement(){return {setAttribute(){}}},body:{append(){}}},navigator:{},indexedDB:{open:()=>({})},matchMedia:()=>({})})
+  vm.runInContext(app,ctx)
+  vm.runInContext("d={people:['Mig'],givers:['Moster'],groups:[{name:'Familie',members:['Moster']}]};render=()=>{};button={role:null}",ctx)
+  for(const [label, expected] of [['Givere','Tilføj giver'],['Grupper','Tilføj gruppe'],['Modtagere','Tilføj modtager']]){
+    const html=vm.runInContext('profiles()',ctx)
+    const handler=new RegExp('onclick="([^"]+)">'+label+'</button>').exec(html)[1]
+    vm.runInContext('with(button){'+handler+'}',ctx)
+    assert.ok(vm.runInContext('profiles()',ctx).includes(expected))
+    assert.equal(ctx.button.role,null)
+  }
+})
